@@ -1,4 +1,4 @@
-import { appendFile, mkdir } from "node:fs/promises";
+import { appendFile, mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
   LineageLedger,
@@ -25,10 +25,31 @@ const recentReceipts: ChainedReceipt[] = [];
 let receiptSequence = 0;
 let previousReceiptHash = "GENESIS";
 let receiptQueue = Promise.resolve();
+let chainResumed = false;
+
+// OpenClaw may load the plugin afresh for each agent run, so in-memory chain
+// state is lost between runs. Continue from the last receipt on disk instead of
+// starting a second chain at GENESIS in the same file.
+async function resumeChain(): Promise<void> {
+  if (chainResumed) return;
+  chainResumed = true;
+  let text: string;
+  try {
+    text = await readFile(RECEIPTS_FILE, "utf8");
+  } catch {
+    return;
+  }
+  const last = text.trimEnd().split("\n").filter(Boolean).at(-1);
+  if (!last) return;
+  const parsed = JSON.parse(last) as ChainedReceipt;
+  receiptSequence = parsed.sequence;
+  previousReceiptHash = parsed.receiptHash;
+}
 
 async function persistReceipt(receipt: Receipt): Promise<ChainedReceipt> {
   let persisted: ChainedReceipt | undefined;
   receiptQueue = receiptQueue.then(async () => {
+    await resumeChain();
     const chained = chainReceipt(receipt, ++receiptSequence, previousReceiptHash);
     previousReceiptHash = chained.receiptHash;
     recentReceipts.push(chained);
