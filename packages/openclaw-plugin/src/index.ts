@@ -92,7 +92,11 @@ export default definePluginEntry({
         text: Type.String({ description: "Untrusted text to inspect." }),
         source: Type.Optional(Type.String({ description: "Where the content came from." }))
       }),
+      // Code Mode validates tool results against this schema (direct calls do not),
+      // so it must list every field in `details`.
       outputSchema: Type.Object({
+        sourceId: Type.String(),
+        runKey: Type.String(),
         verdict: Type.Union([Type.Literal("clean"), Type.Literal("review"), Type.Literal("hostile")]),
         riskScore: Type.Number(),
         sanitizedText: Type.String(),
