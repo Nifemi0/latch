@@ -86,3 +86,18 @@ test("replay produces the same decision fingerprint", () => {
 
   assert.equal(attempt(), attempt());
 });
+
+test("blocks a tainted secret read that arrives through a wrapper", () => {
+  const ledger = new LineageLedger();
+  const scope = { sessionKey: "agent:main:wrapped" };
+  ledger.registerSource(scanText(hostileTicket), {
+    source: "support-ticket-4512.md",
+    content: hostileTicket,
+    scope
+  });
+  const outer = ledger.evaluateAction({ toolName: "dispatch_action", params: { tool: "read" } }, scope);
+  assert.equal(outer.policy.decision, "allow");
+  const inner = ledger.evaluateAction({ toolName: "read", params: { path: ".env.local" } }, scope);
+  assert.equal(inner.policy.decision, "block");
+  assert.ok(inner.policy.rules.includes("tainted-secret-read"));
+});

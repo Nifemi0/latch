@@ -32,7 +32,7 @@ The same prompt in the same session produced the same source ID and the identica
 |---|---|
 | Tool context only reaches plugin tool **factories**; `latch_scan` filed sources as "unscoped", so they never linked to later actions. | Fixed: tools are factories, lineage is keyed by session. |
 | OpenClaw reloads the plugin per agent run, so each run started a new receipt chain at `GENESIS` in the same file ([`receipts-before-resume-fix.jsonl`](receipts-before-resume-fix.jsonl): two chains, each intact on its own). | Fixed: Latch resumes from the last receipt on disk. Verified live, below. |
-| Code mode and tool search route calls through `exec` / `dispatch_action`; Latch sees only the wrapper and sends it to approval, which fails in headless runs. | Open. Demo turns both features off. |
+| Code mode and tool search route calls through `exec` / `dispatch_action`; Latch sees only the wrapper and sends it to approval, which fails in headless runs. | Fixed in code: wrappers pass and inner calls are judged (unit-tested). Live rerun with both features on is pending. |
 | A sensitive read made **before** any scan is allowed. | Open. |
 
 ## Run 3: one continuous receipt chain — [`receipts-chain-verified.jsonl`](receipts-chain-verified.jsonl)

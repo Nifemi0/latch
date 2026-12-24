@@ -50,6 +50,8 @@ export interface TaintSource {
 export interface ToolCall {
   toolName: string;
   params: Record<string, unknown>;
+  /** Host-authoritative discriminator, e.g. "code_mode_exec" for an outer Code Mode cell. */
+  toolKind?: string;
   runId?: string;
   toolCallId?: string;
 }

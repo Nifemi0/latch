@@ -177,6 +177,7 @@ export default definePluginEntry({
       const call = {
         toolName: String(event.toolName),
         params: event.params ?? {},
+        toolKind: event.toolKind ?? context?.toolKind,
         runId: event.runId,
         toolCallId: event.toolCallId
       };
@@ -208,6 +209,7 @@ export default definePluginEntry({
       const call = {
         toolName: String(event.toolName),
         params: event.params ?? {},
+        toolKind: event.toolKind ?? context?.toolKind,
         runId: event.runId,
         toolCallId: event.toolCallId
       };
