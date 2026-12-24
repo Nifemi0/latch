@@ -1,0 +1,18 @@
+{
+  "name": "latch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @latch/core && npm run build -w @latch/openclaw-plugin",
+    "test": "npm run test -w @latch/core",
+    "check": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "typescript": "^5.9.3"
+  }
+}

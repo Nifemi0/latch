@@ -1,0 +1,31 @@
+{
+  "id": "latch",
+  "name": "Latch",
+  "description": "Reveals hostile content, gates risky OpenClaw tool calls, and creates explainable safety receipts.",
+  "version": "0.1.0",
+  "activation": {
+    "onStartup": true,
+    "onCapabilities": ["hook", "tool"]
+  },
+  "contracts": {
+    "tools": ["latch_scan", "latch_trace"]
+  },
+  "skills": ["skills"],
+  "recommendedPrompts": [
+    "Scan this untrusted content with Latch before using it.",
+    "Explain why Latch blocked the last action.",
+    "Show me the safety findings in this document."
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "approvalTimeoutMs": {
+        "type": "integer",
+        "minimum": 10000,
+        "maximum": 300000,
+        "default": 60000
+      }
+    }
+  }
+}

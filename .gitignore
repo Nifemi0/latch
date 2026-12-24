@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.latch/
+*.log
+.env
+.env.*
+!.env.example
